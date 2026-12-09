@@ -9,9 +9,29 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="كل حاجة">
-<meta name="description" content="قنوات مباشرة، أفلام، أعمالنا، وقنوات مرعي — في مكان واحد.">
-<title>كل حاجة — قنوات وأفلام وأعمالنا</title>
+<meta name="apple-mobile-web-app-title" content="كشكول">
+<meta name="description" content="كشكول بوابة عربية مجانية: قنوات بث مباشر رسمية بتتفرج جوّه الصفحة، وأفلام مدبلجة ومترجمة وأفلام ملك عام، وحلقات وأعمال من إنتاجنا — كله من مصادر أصحاب الحق.">
+<title>كشكول — قنوات بث مباشر وأفلام مجانية في مكان واحد</title>
+<link rel="canonical" href="https://marey1994.github.io/kolhaga/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="كشكول">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="كشكول">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:url" content="https://marey1994.github.io/kolhaga/">
+<meta property="og:title" content="كشكول — قنوات بث مباشر وأفلام مجانية في مكان واحد">
+<meta property="og:description" content="كشكول بوابة عربية مجانية: قنوات بث مباشر رسمية بتتفرج جوّه الصفحة، وأفلام مدبلجة ومترجمة وأفلام ملك عام، وحلقات وأعمال من إنتاجنا — كله من مصادر أصحاب الحق.">
+<meta property="og:image" content="https://marey1994.github.io/kolhaga/icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="كشكول — قنوات وأفلام">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="كشكول — قنوات بث مباشر وأفلام مجانية في مكان واحد">
+<meta name="twitter:description" content="كشكول بوابة عربية مجانية: قنوات بث مباشر رسمية بتتفرج جوّه الصفحة، وأفلام مدبلجة ومترجمة وأفلام ملك عام، وحلقات وأعمال من إنتاجنا — كله من مصادر أصحاب الحق.">
+<meta name="twitter:image" content="https://marey1994.github.io/kolhaga/icon-512.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"كشكول","alternateName":"Kashkol","url":"https://marey1994.github.io/kolhaga/","inLanguage":"ar","description":"كشكول بوابة عربية مجانية: قنوات بث مباشر رسمية بتتفرج جوّه الصفحة، وأفلام مدبلجة ومترجمة وأفلام ملك عام، وحلقات وأعمال من إنتاجنا — كله من مصادر أصحاب الحق."}
+</script>
 <style>
   *, *::before, *::after { box-sizing: border-box; }
   :root {
@@ -34,7 +54,7 @@
     padding: 12px 14px 0; padding-top: max(12px, env(safe-area-inset-top));
   }
   .brandrow { display: flex; align-items: center; gap: 10px; }
-  .mark { font-size: 22px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+  .mark { font-size: 22px; font-weight: 800; display: flex; align-items: center; gap: 8px; margin: 0; }
   .mark::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgba(246,185,59,.15); }
   .sub { font-size: 11.5px; color: var(--dim); margin-top: 2px; }
   .grow { flex: 1; }
@@ -169,6 +189,9 @@
   .pparts .chip { font-size: 12px; }
   .pparts[hidden] { display: none; }
 
+  .about { padding: 18px 16px 30px; border-top: 1px solid var(--line); margin-top: 10px; }
+  .about h2 { font-size: 14.5px; margin: 0 0 8px; }
+  .about p { font-size: 12.5px; color: var(--dim); line-height: 1.85; margin: 0 0 8px; }
   .foot { text-align: center; color: #55636f; font-size: 11px; padding: 6px 16px 10px; line-height: 1.7; }
   .toast { position: fixed; inset-inline: 14px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 90; background: #16202b; border: 1px solid var(--line); color: var(--ink); font-size: 13px; border-radius: 12px; padding: 11px 14px; opacity: 0; transform: translateY(8px); transition: .2s; pointer-events: none; }
   .toast.on { opacity: 1; transform: none; }
@@ -179,7 +202,7 @@
 <header class="top">
   <div class="brandrow">
     <div>
-      <div class="mark">كل حاجة</div>
+      <h1 class="mark">كشكول</h1>
       <div class="sub">قنوات • أفلام • أعمالنا • قنواتي • لينكات</div>
     </div>
     <div class="grow"></div>
@@ -275,6 +298,13 @@
   </div>
   <div class="pparts" id="pparts" hidden></div>
 </div>
+
+<footer class="about">
+  <h2>كشكول إيه؟</h2>
+  <p>كشكول صفحة واحدة فيها كل حاجة: قنوات البث المباشر الرسمية اللي بتتشغّل جوّه الصفحة من غير ما تسيبها، وقنوات الراديو، وأفلام مدبلجة بالعربي وأفلام مدبلجة بالإنجليزي وأفلام مترجمة، ومكتبة أفلام ملك عام، وحلقات وأعمال من إنتاجنا.</p>
+  <p>كل قناة وكل فيلم هنا من مصدر صاحبه الرسمي على يوتيوب أو من أرشيف الإنترنت للملك العام. مفيش قنوات من قوايم IPTV عشوائية، ومفيش أفلام مقرصنة، ومفيش قنوات مشفّرة.</p>
+  <p>الموقع مجاني ومفيهوش اشتراك، وبيشتغل على الموبايل من المتصفح، وينفع تثبّته على الشاشة الرئيسية زي أي تطبيق.</p>
+</footer>
 
 <div class="toast" id="toast"></div>
 
@@ -754,6 +784,6 @@
   }
 })();
 </script>
-<<script src="support.js" defer></script>
- /body>
+<script src="support.js" defer></script>
+</body>
 </html>
