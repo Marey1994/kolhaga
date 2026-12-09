@@ -1,7 +1,7 @@
 {
-  "name": "كل حاجة — قنوات وأفلام وأعمالنا",
-  "short_name": "كل حاجة",
-  "description": "قنوات مباشرة، أفلام، أعمالنا، وقنوات مرعي في مكان واحد.",
+  "name": "كشكول — قنوات وأفلام وأعمالنا",
+  "short_name": "كشكول",
+  "description": "قنوات بث مباشر رسمية، أفلام مدبلجة ومترجمة، وأعمالنا — في مكان واحد.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
@@ -11,8 +11,24 @@
   "background_color": "#070b10",
   "theme_color": "#070b10",
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
-  ]
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "./"
 }
