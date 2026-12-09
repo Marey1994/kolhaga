@@ -1,7 +1,7 @@
 /* Support widget — button + contact form that emails the site owner.
    Self-contained: injects its own styles, markup and handlers. */
 (function () {
-  var SITE = 'كل حاجة';
+  var SITE = 'كشكول';
   var FORM_ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLScn3W6xn-iPnz4gJ8tai6O1V_uEbugE8fWxU9iN4P8BYD3a7w/formResponse';
   var F = { site: 'entry.1805845946', name: 'entry.257176153', contact: 'entry.426184861', message: 'entry.1531566147' };
   var MAIL = 'marey7705@gmail.com';
