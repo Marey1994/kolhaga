@@ -157,6 +157,8 @@
   .phead { display: flex; align-items: center; gap: 10px; padding: 12px 14px; padding-top: max(12px, env(safe-area-inset-top)); border-bottom: 1px solid var(--line); }
   .phead .pt { flex: 1; font-size: 14px; font-weight: 800; line-height: 1.3; }
   .phead .ps { font-size: 11px; color: var(--dim); }
+  .phint { font-size: 11.5px; color: #f0d39a; margin-top: 3px; }
+  .phint[hidden] { display: none; }
   .closebtn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 18px; cursor: pointer; flex: 0 0 auto; }
   .pbody { flex: 1; display: flex; flex-direction: column; justify-content: center; background: #000; position: relative; }
   .pbody iframe, .pbody video { width: 100%; height: 100%; max-height: 100%; object-fit: contain; border: 0; display: block; background: #000; }
@@ -265,6 +267,7 @@
     <div class="grow">
       <div class="pt" id="ptitle"></div>
       <div class="ps" id="psub"></div>
+      <div class="phint" id="phint" hidden></div>
     </div>
   </div>
   <div class="pbody" id="pbody">
@@ -284,6 +287,18 @@
   var LINKS = [{"name":"شاهد VIP","sub":"مسلسلات وأفلام ورياضة — اشتراك من شاهد","url":"https://shahid.mbc.net","g":"paid","ic":"▶"},{"name":"نتفليكس","sub":"أفلام ومسلسلات — اشتراك من نتفليكس","url":"https://www.netflix.com","g":"paid","ic":"N"},{"name":"OSN+","sub":"أفلام ومسلسلات — اشتراك من OSN","url":"https://www.osnplus.com","g":"paid","ic":"O"},{"name":"TOD","sub":"رياضة وأفلام — اشتراك من TOD","url":"https://www.tod.tv","g":"paid","ic":"T"},{"name":"يوتيوب","sub":"القنوات الرسمية والبث المباشر المجاني","url":"https://www.youtube.com","g":"free","ic":"Y"},{"name":"شاهد المجاني","sub":"مسلسلات وأفلام مجانية على شاهد","url":"https://shahid.mbc.net/ar/free","g":"free","ic":"ش"},{"name":"دايلي موشن","sub":"فيديوهات وبث مباشر مجاني","url":"https://www.dailymotion.com","g":"free","ic":"d"},{"name":"فيميو","sub":"فيديوهات مجانية","url":"https://vimeo.com","g":"free","ic":"V"},{"name":"تويتش","sub":"بث مباشر مجاني للألعاب والرياضة","url":"https://www.twitch.tv","g":"free","ic":"T"},{"name":"الجزيرة","sub":"البث المباشر من موقع الجزيرة","url":"https://www.aljazeera.net/live","g":"free","ic":"ج"},{"name":"DW عربية","sub":"البث المباشر من موقع DW","url":"https://www.dw.com/ar/live-tv/channel-arabic","g":"free","ic":"D"},{"name":"فرانس 24","sub":"البث المباشر من موقع فرانس 24","url":"https://www.france24.com/ar/live","g":"free","ic":"F"},{"name":"سكاي نيوز عربية","sub":"البث المباشر من موقع سكاي نيوز","url":"https://www.skynewsarabia.com/live","g":"free","ic":"S"}];
   var FILMS = [{"id":"qadesh","ar":"معركة قادش","en":"The Battle of Qadesh","year":2026,"cat":"أفلامنا","kind":"yt","poster":"https://i.ytimg.com/vi/2pTHRrWor6Q/hqdefault.jpg","src":"","dur":"","desc":"رمسيس التاني في السنة الخامسة من حكمه، وجاسوسين من البدو بيقولوا له إن ملك الحيثيين لسه بعيد. الحكاية في ٣ أجزاء.","vertical":true,"soon":false,"parts":[{"id":"2pTHRrWor6Q","name":"الجزء ١ — أول معاهدة سلام في التاريخ"},{"id":"gO0UTVdEHHY","name":"الجزء ٢ — رمسيس وحده في وسط جيش"},{"id":"ua4TzVxOfSY","name":"الجزء ٣ — الورقة اللي غيّرت التاريخ"}]},{"id":"ly1","ar":"البيت مش فاضي — الحمام كان فيه حد","en":"Layl Masr","year":2026,"cat":"ليل مصر","kind":"yt","poster":"https://i.ytimg.com/vi/W6-yKR2z7-A/hqdefault.jpg","src":"","dur":"","desc":"الحلقة الثانية من سلسلة البيت مش فاضي.","vertical":false,"soon":false,"parts":[]},{"id":"ly2","ar":"موبايلي رن الساعة ٣ والرقم باسم ماما","en":"Layl Masr","year":2026,"cat":"ليل مصر","kind":"yt","poster":"https://i.ytimg.com/vi/bPgkG2vildg/hqdefault.jpg","src":"","dur":"","desc":"ماما ماتت من سنتين، والرقم لسه محفوظ باسمها.","vertical":false,"soon":false,"parts":[]},{"id":"ly3","ar":"المصعد وقف على الدور ١٣","en":"Layl Masr","year":2026,"cat":"ليل مصر","kind":"yt","poster":"https://i.ytimg.com/vi/mmGDTLNieE4/hqdefault.jpg","src":"","dur":"","desc":"ومفيش دور ١٣ في العمارة أصلًا.","vertical":false,"soon":false,"parts":[]},{"id":"ly4","ar":"تاكسي الفجر اللي مفيهوش سواق","en":"Layl Masr","year":2026,"cat":"ليل مصر","kind":"yt","poster":"https://i.ytimg.com/vi/wpQzR65mzcY/hqdefault.jpg","src":"","dur":"","desc":"إنت التالت اللي مبيوصلش.","vertical":false,"soon":false,"parts":[]},{"id":"ly5","ar":"أنا مستنيكي من زمان — سارة وصوت أمها","en":"Layl Masr","year":2026,"cat":"ليل مصر","kind":"yt","poster":"https://i.ytimg.com/vi/h0773Efa3hY/hqdefault.jpg","src":"","dur":"","desc":"مستوحاة من قصة حقيقية.","vertical":false,"soon":false,"parts":[]},{"id":"ly6","ar":"كل ما ألتفت مفيش حد.. بس خطوتين ورايا","en":"Layl Masr","year":2026,"cat":"ليل مصر","kind":"yt","poster":"https://i.ytimg.com/vi/UD-TBleYb8k/hqdefault.jpg","src":"","dur":"","desc":"خطوتين بيمشوا معايا بالظبط.","vertical":false,"soon":false,"parts":[]},{"id":"ly7","ar":"تليفون الشقة المقفولة بيرن كل ليلة ٣ الفجر","en":"Layl Masr","year":2026,"cat":"ليل مصر","kind":"yt","poster":"https://i.ytimg.com/vi/EPIDMgAU19M/hqdefault.jpg","src":"","dur":"","desc":"والخط مفصول من ١٥ سنة.","vertical":false,"soon":false,"parts":[]},{"id":"ly8","ar":"بينادوني بصوت أمي كل ليلة","en":"Layl Masr","year":2026,"cat":"ليل مصر","kind":"yt","poster":"https://i.ytimg.com/vi/OcOCPpVvWPE/hqdefault.jpg","src":"","dur":"","desc":"وأمي نايمة جنبي.","vertical":false,"soon":false,"parts":[]},{"id":"ainjalut","ar":"عين جالوت","en":"Ain Jalut","year":2026,"cat":"أفلامنا","kind":"yt","poster":"","src":"","dur":"","desc":"المماليك وهولاكو — من إنتاجنا.","vertical":false,"soon":true,"parts":[]},{"id":"madina","ar":"الخريطة والمدينة المفقودة","en":"The Map and the Lost City","year":2026,"cat":"أفلامنا","kind":"yt","poster":"","src":"","dur":"","desc":"حلقة من ليل مصر — من إنتاجنا.","vertical":false,"soon":true,"parts":[]},{"id":"nosferatu","ar":"نوسفيراتو","en":"Nosferatu","year":1922,"cat":"رعب","kind":"mp4","poster":"https://archive.org/services/img/Nosferatu_most_complete_version_93_mins.","src":"https://archive.org/download/Nosferatu_most_complete_version_93_mins./Nosferatu_1922_Symphony_of_Horror_512kb.mp4","dur":"٩٣ د","desc":"الفيلم اللي أسّس كل أفلام مصاصي الدماء. كونت أورلوك بيوصل بلدة صغيرة وبيجيب معاه الطاعون. صامت.","vertical":false,"soon":false,"parts":[]},{"id":"caligari","ar":"كابينة الدكتور كاليجاري","en":"The Cabinet of Dr. Caligari","year":1919,"cat":"رعب","kind":"mp4","poster":"https://archive.org/services/img/DasKabinettdesDoktorCaligariTheCabinetofDrCaligari","src":"https://archive.org/download/DasKabinettdesDoktorCaligariTheCabinetofDrCaligari/The_Cabinet_of_Dr._Caligari_512kb.mp4","dur":"٥١ د","desc":"قاتل بيمشي نايم وطبيب مجنون. أشهر فيلم تعبيري ألماني، وديكوراته مرسومة بإيد رسّامين. صامت.","vertical":false,"soon":false,"parts":[]},{"id":"carnival","ar":"كارنيفال أوف سولز","en":"Carnival of Souls","year":1962,"cat":"رعب","kind":"mp4","poster":"https://archive.org/services/img/CarnivalofSouls","src":"https://archive.org/download/CarnivalofSouls/CarnivalOfSouls_512kb.mp4","dur":"٨٣ د","desc":"ست بتنجذب لجنينة مهجورة بعد حادثة عربية، واللي حواليها مش زي ما بيبانوا.","vertical":false,"soon":false,"parts":[]},{"id":"notld","ar":"ليلة الموتى الأحياء","en":"Night of the Living Dead","year":1968,"cat":"رعب","kind":"mp4","poster":"https://archive.org/services/img/Night.Of.The.Living.Dead_1080p","src":"https://archive.org/download/Night.Of.The.Living.Dead_1080p/NightOfTheLivingDead_DVD5_512kb.mp4","dur":"٩٥ د","desc":"الأساس اللي كل أفلام الزومبي اتبنت عليه: ناس محصورين في بيت ريفي والموتى بيقوموا برة.","vertical":false,"soon":false,"parts":[]},{"id":"phantom","ar":"شبح الأوبرا","en":"The Phantom of the Opera","year":1925,"cat":"رعب","kind":"mp4","poster":"https://archive.org/services/img/ThePhantomoftheOpera","src":"https://archive.org/download/ThePhantomoftheOpera/Phantom_of_the_Opera_512kb.mp4","dur":"١٠٦ د","desc":"الوجه المشوّه اللي عايش تحت دار الأوبرا، والفتاة اللي بيحبها. صامت.","vertical":false,"soon":false,"parts":[]},{"id":"littleshop","ar":"دكان الرعب الصغير","en":"The Little Shop of Horrors","year":1960,"cat":"كوميديا","kind":"mp4","poster":"https://archive.org/services/img/The_Little_Shop_of_Horrors.mpeg","src":"https://archive.org/download/The_Little_Shop_of_Horrors.mpeg/The_Little_Shop_of_Horrors_512kb.mp4","dur":"٧٢ د","desc":"بائع في دكان زهور بيربي نبتة بتاكل لحمة بشرية. كوميديا سوداء من إخراج روجر كورمان.","vertical":false,"soon":false,"parts":[]},{"id":"general","ar":"الجنرال","en":"The General","year":1926,"cat":"كوميديا","kind":"mp4","poster":"https://archive.org/services/img/The_General_Buster_Keaton","src":"https://archive.org/download/The_General_Buster_Keaton/The_General_512kb.mp4","dur":"٧٩ د","desc":"باستر كيتون مهندس قطارات بيروح ورا قطره المسروق وحبيبته. صامت.","vertical":false,"soon":false,"parts":[]},{"id":"sherlockjr","ar":"شيرلوك جونيور","en":"Sherlock Jr.","year":1924,"cat":"كوميديا","kind":"mp4","poster":"https://archive.org/services/img/MyMovie_20190318","src":"https://archive.org/download/MyMovie_20190318/My%20Movie.mp4","dur":"٤٥ د","desc":"عامل سينما بيحلم إنه محقق، وبيدخل جوه الفيلم نفسه. صامت.","vertical":false,"soon":false,"parts":[]},{"id":"hisgirl","ar":"فتاة الجمعة","en":"His Girl Friday","year":1940,"cat":"كوميديا","kind":"mp4","poster":"https://archive.org/services/img/his_girl_friday","src":"https://archive.org/download/his_girl_friday/his_girl_friday_512kb.mp4","dur":"٩٢ د","desc":"صحفية قررت تسيب الشغل وتتجوز، ورئيس تحريرها بيلعب عليها عشان ترجع.","vertical":false,"soon":false,"parts":[]},{"id":"stranger","ar":"الغريب","en":"The Stranger","year":1946,"cat":"دراما","kind":"mp4","poster":"https://archive.org/services/img/TheStranger_0","src":"https://archive.org/download/TheStranger_0/The_Stranger_512kb.mp4","dur":"٩٥ د","desc":"ضابط نازي هارب بيتخبى في بلدة أمريكية هادية، وكل حاجة بتبدأ تنكشف.","vertical":false,"soon":false,"parts":[]},{"id":"meetjohndoe","ar":"قابل جون دو","en":"Meet John Doe","year":1941,"cat":"دراما","kind":"mp4","poster":"https://archive.org/services/img/meet_john_doe","src":"https://archive.org/download/meet_john_doe/meet_john_doe_512kb.mp4","dur":"١٢٣ د","desc":"صحفي بيكتب خطاب وهمي من مواطن غاضب، والخطاب بيقلب لحملة شعبية.","vertical":false,"soon":false,"parts":[]},{"id":"detour","ar":"خدعة","en":"Detour","year":1945,"cat":"دراما","kind":"mp4","poster":"https://archive.org/services/img/Detour","src":"https://archive.org/download/Detour/Detour_512kb.mp4","dur":"٦٧ د","desc":"عازف بيانو عالطريق، وست وموت وجريمة. فيلم نوار رخيص الميزانية وبقى كلاسيكي.","vertical":false,"soon":false,"parts":[]},{"id":"potemkin","ar":"المدرعة بوتمكين","en":"Battleship Potemkin","year":1925,"cat":"تاريخ","kind":"mp4","poster":"https://archive.org/services/img/BattleshipPotemkin","src":"https://archive.org/download/BattleshipPotemkin/Battleship_Potemkin_512kb.mp4","dur":"٧٣ د","desc":"ثورة بحّارة على ضباطهم، ومشهد سلّم أوديسا الشهير. صامت.","vertical":false,"soon":false,"parts":[]},{"id":"plan9","ar":"خطة ٩ من الفضاء","en":"Plan 9 from Outer Space","year":1959,"cat":"خيال علمي","kind":"mp4","poster":"https://archive.org/services/img/774-plan-9-from-outer-space","src":"https://archive.org/download/774-plan-9-from-outer-space/774-Plan9FromOuterSpace.mp4","dur":"٧٩ د","desc":"سيئ السمعة لدرجة إنه بقى محبوب: كائنات فضائية بتصحّي الموتى.","vertical":false,"soon":false,"parts":[]}];
   var SERVICES = [{"n":"نتفليكس","s":"netflix.com/eg","u":"https://www.netflix.com/eg/","c":"#e50914"},{"n":"برايم فيديو","s":"primevideo.com","u":"https://www.primevideo.com/","c":"#00a8e1"},{"n":"شاهد","s":"shahid.mbc.net","u":"https://shahid.mbc.net/","c":"#00c2a8"},{"n":"ديزني+","s":"disneyplus.com","u":"https://www.disneyplus.com/","c":"#1f6df5"},{"n":"OSN+","s":"osnplus.com","u":"https://www.osnplus.com/","c":"#f0a500"},{"n":"أبل TV","s":"tv.apple.com/eg","u":"https://tv.apple.com/eg","c":"#9a9a9a"},{"n":"TOD","s":"tod.tv","u":"https://www.tod.tv/","c":"#ff5a1f"},{"n":"يوتيوب أفلام","s":"youtube.com","u":"https://www.youtube.com/feed/storefront","c":"#ff0033"}];
+
+  /* بث رسمي على يوتيوب — متأكدين منه ٩ ديسمبر ٢٠٢٦ (كل قناة بتشغّل البث الحالي بتاعها) */
+  var LIVE_CH = [
+    {name:'سكاي نيوز (إنجليزي)', cat:'عالمي', chid:'UCoMdktPbSTixAyNGwb-UYkQ', vid:'53SxFKpbKDE', kind:'tv', live:true},
+    {name:'الجزيرة الإنجليزية', cat:'عالمي', chid:'UCNye-wNBqNL5ZzHSJj3l8Bg', vid:'unOyeg3vA_Q', kind:'tv', live:true},
+    {name:'DW News', cat:'عالمي', chid:'UCknLrEdhRCp1aegoMqRaCZg', vid:'lsPJo3UpKHM', kind:'tv', live:true},
+    {name:'فرانس ٢٤ (إنجليزي)', cat:'عالمي', chid:'UCQfwfsi5VrQ8yKZ-UWmAEFg', vid:'bazf0-YT82c', kind:'tv', live:true},
+    {name:'بلومبرج', cat:'اقتصاد', chid:'UCIALMKvObZNtJ6AmdCLP7Lg', vid:'s9Wpas_sIkY', kind:'tv', live:true},
+    {name:'ناسا — بث المحطة', cat:'علوم وطبيعة', chid:'UCLA_DiR1FfKNvjuUpBHmylQ', vid:'eFAPAK3qhhw', kind:'tv', live:true},
+    {name:'أكواريوم مونتيري — بطاريق', cat:'علوم وطبيعة', chid:'UCnM5iMGiKsZg-iOlIO2ZkdQ', vid:'sSbABWGgRh0', kind:'tv', live:true}
+  ];
+  CHANNELS = CHANNELS.concat(LIVE_CH);
 
   /* my own YouTube channels */
   var MINE = [
@@ -507,6 +522,7 @@
     player.hidden=true;
     pbody.querySelectorAll('iframe,video').forEach(function(n){ n.remove(); });
     pmsg.hidden=true; pmsg.textContent='';
+    hint('');
     pparts.hidden=true; pparts.innerHTML='';
     pbody.classList.remove('vertical');
   }
@@ -514,6 +530,7 @@
   document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !player.hidden) closePlayer(); });
 
   function msg(t){ pmsg.textContent=t; pmsg.hidden=false; }
+  function hint(t){ var h=$('#phint'); if(!t){ h.hidden=true; h.textContent=''; return; } h.textContent=t; h.hidden=false; }
 
   function ytFrame(id, vertical){
     var f=document.createElement('iframe');
@@ -548,7 +565,11 @@
       v.src=url;
       v.addEventListener('error', fail, {once:true});
       v.play().catch(function(){});
-      setTimeout(function(){ if(!settled && v.currentTime===0) fail(); }, 6000);
+      setTimeout(function(){
+        if(settled || v.currentTime>0) return;
+        if(v.readyState>=2) hint('القناة جاهزة — دوس على زر التشغيل ▶ لو واقفة.');
+        else fail();
+      }, 6000);
       return;
     }
     loadHls().then(function(Hls){
@@ -557,14 +578,26 @@
         h.loadSource(url); h.attachMedia(v);
         h.on(Hls.Events.ERROR, function(_e,data){ if(data && data.fatal) fail(); });
         v.play().catch(function(){});
-        setTimeout(function(){ if(!settled && v.currentTime===0) fail(); }, 8000);
+        setTimeout(function(){
+          if(settled || v.currentTime>0) return;
+          if(v.readyState>=2) hint('القناة جاهزة — دوس على زر التشغيل ▶ لو واقفة.');
+          else fail();
+        }, 8000);
       } else fail();
     }).catch(fail);
   }
 
+  function ytLiveFrame(chid){
+    var f=document.createElement('iframe');
+    f.src='https://www.youtube.com/embed/live_stream?channel='+chid+'&autoplay=1&rel=0&playsinline=1&modestbranding=1';
+    f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    f.allowFullscreen=true; f.referrerPolicy='strict-origin-when-cross-origin';
+    pbody.appendChild(f);
+  }
+
   function playChannel(c){
     closePlayer(); player.hidden=false;
-    ptitle.textContent=c.name; psub.textContent=c.cat+(c.imp?' — قناة مستوردة':' — بث رسمي');
+    ptitle.textContent=c.name; psub.textContent=c.cat+(c.imp?' — قناة مستوردة':(c.live?' — بث مباشر من يوتيوب':' — بث رسمي'));
     var started=false;
     if(c.hls){
       hlsPlay(c.hls, function(){
@@ -573,8 +606,9 @@
       });
       started=true;
     }
-    if(!started && c.vid) ytFrame(c.vid);
-    if(!started && !c.vid) msg('القناة دي ملهاش لينك بث.');
+    if(!started && c.chid) ytLiveFrame(c.chid);
+    else if(!started && c.vid) ytFrame(c.vid);
+    if(!started && !c.vid && !c.chid) msg('القناة دي ملهاش لينك بث.');
   }
 
   function playFilm(f){
