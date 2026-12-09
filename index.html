@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b10">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="كل حاجة">
+<meta name="description" content="قنوات مباشرة، أفلام، أعمالنا، وقنوات مرعي — في مكان واحد.">
+<title>كل حاجة — قنوات وأفلام وأعمالنا</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :root {
+    --bg: #070b10; --panel: #0c121a; --card: #121a24; --card2: #18222e;
+    --line: #202b38; --ink: #eef3f9; --dim: #8b9bad; --gold: #f6b93b; --live: #37d99a; --red: #e8453c;
+  }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
+  body {
+    font-family: "Noto Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+    -webkit-text-size-adjust: 100%; min-height: 100vh;
+    padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  }
+  button { font: inherit; }
+  a { color: inherit; }
+
+  /* ---------- header ---------- */
+  .top {
+    position: sticky; top: 0; z-index: 30; background: rgba(7,11,16,.96);
+    backdrop-filter: blur(12px); border-bottom: 1px solid var(--line);
+    padding: 12px 14px 0; padding-top: max(12px, env(safe-area-inset-top));
+  }
+  .brandrow { display: flex; align-items: center; gap: 10px; }
+  .mark { font-size: 22px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+  .mark::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgba(246,185,59,.15); }
+  .sub { font-size: 11.5px; color: var(--dim); margin-top: 2px; }
+  .grow { flex: 1; }
+  .installbtn {
+    font-size: 12px; font-weight: 700; color: #10161d; background: var(--gold);
+    border: 0; border-radius: 999px; padding: 8px 13px; cursor: pointer; white-space: nowrap;
+  }
+  .installbtn[hidden] { display: none; }
+  .tabs { display: flex; gap: 2px; margin-top: 10px; overflow-x: auto; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 1 0 auto; font-size: 13.5px; font-weight: 700; color: var(--dim);
+    background: transparent; border: 0; border-bottom: 3px solid transparent;
+    padding: 10px 12px 11px; cursor: pointer; white-space: nowrap;
+  }
+  .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--gold); }
+
+  /* ---------- search + chips ---------- */
+  .searchwrap { padding: 12px 14px 2px; }
+  .searchwrap input {
+    width: 100%; height: 46px; border-radius: 13px; border: 1px solid var(--line);
+    background: var(--panel); color: var(--ink); font: inherit; font-size: 15px; padding: 0 14px;
+  }
+  .searchwrap input::placeholder { color: #6d7d8f; }
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 10px 14px 4px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: 0 0 auto; font-size: 12.5px; font-weight: 700; color: var(--dim);
+    background: var(--panel); border: 1px solid var(--line); border-radius: 999px;
+    padding: 7px 13px; cursor: pointer;
+  }
+  .chip[aria-pressed="true"] { color: #10161d; background: var(--gold); border-color: var(--gold); }
+
+  /* ---------- sections ---------- */
+  main { padding: 6px 0 0; }
+  section[hidden] { display: none; }
+  .sechead { padding: 14px 16px 4px; display: flex; align-items: baseline; gap: 8px; }
+  .sechead h2 { font-size: 15px; margin: 0; font-weight: 800; }
+  .sechead .count { font-size: 12px; color: var(--dim); }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 8px 14px 18px; }
+  @media (min-width: 620px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 900px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 15px;
+    overflow: hidden; cursor: pointer; text-align: right; padding: 0; color: inherit; display: block;
+  }
+  .card:active { transform: scale(.985); }
+  .thumb { position: relative; aspect-ratio: 16 / 9; background: var(--card2); }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .thumb .ph { width: 100%; height: 100%; display: grid; place-items: center; font-size: 22px; font-weight: 800; color: #35465a; }
+  .badge {
+    position: absolute; top: 7px; inset-inline-start: 7px; font-size: 10.5px; font-weight: 800;
+    border-radius: 999px; padding: 3px 8px; background: rgba(7,11,16,.82); color: var(--ink);
+    display: flex; align-items: center; gap: 5px; backdrop-filter: blur(4px);
+  }
+  .badge.live { color: var(--live); }
+  .badge.live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--live); }
+  .badge.soon { color: var(--gold); }
+  .cbody { padding: 9px 11px 11px; }
+  .cname { font-size: 13.5px; font-weight: 700; line-height: 1.35; }
+  .cmeta { font-size: 11px; color: var(--dim); margin-top: 3px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .empty { padding: 26px 18px 40px; color: var(--dim); font-size: 13.5px; text-align: center; }
+
+  /* ---------- import panel ---------- */
+  .panel { margin: 6px 14px 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 15px; padding: 14px; }
+  .panel h3 { margin: 0 0 6px; font-size: 14px; }
+  .panel p { margin: 0 0 10px; font-size: 12.5px; color: var(--dim); line-height: 1.6; }
+  .panel .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .panel input[type=url], .panel textarea {
+    width: 100%; border-radius: 11px; border: 1px solid var(--line); background: var(--card);
+    color: var(--ink); font: inherit; font-size: 13.5px; padding: 11px 12px; margin-bottom: 8px;
+  }
+  .panel textarea { min-height: 74px; resize: vertical; direction: ltr; text-align: left; }
+  .btn {
+    font-size: 13px; font-weight: 800; border-radius: 11px; padding: 10px 14px;
+    border: 1px solid var(--line); background: var(--card2); color: var(--ink); cursor: pointer;
+  }
+  .btn.primary { background: var(--gold); border-color: var(--gold); color: #10161d; }
+  .btn.danger { color: var(--red); border-color: rgba(232,69,60,.45); background: transparent; }
+  .note { font-size: 12px; border-radius: 11px; padding: 9px 11px; margin-top: 10px; line-height: 1.6; }
+  .note.warn { background: rgba(246,185,59,.08); border: 1px solid rgba(246,185,59,.3); color: #f0d39a; }
+  .note.ok { background: rgba(55,217,154,.08); border: 1px solid rgba(55,217,154,.3); color: #9ee6c6; }
+  .note[hidden] { display: none; }
+
+  /* ---------- work / portfolio ---------- */
+  .worklist { padding: 8px 14px 20px; display: grid; gap: 10px; }
+  .work { background: var(--card); border: 1px solid var(--line); border-radius: 15px; padding: 13px 14px; }
+  .work .kind { font-size: 10.5px; font-weight: 800; color: var(--gold); letter-spacing: .2px; }
+  .work h3 { margin: 5px 0 5px; font-size: 15.5px; }
+  .work p { margin: 0 0 10px; font-size: 12.5px; color: var(--dim); line-height: 1.65; }
+  .wlinks { display: flex; gap: 8px; flex-wrap: wrap; }
+  .wlink {
+    font-size: 12.5px; font-weight: 700; text-decoration: none; color: var(--ink);
+    background: var(--card2); border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px;
+  }
+  .nolink { font-size: 12px; color: #7c8b9c; background: rgba(255,255,255,.03); border: 1px dashed var(--line); border-radius: 999px; padding: 7px 12px; }
+
+  /* ---------- channels (mine) ---------- */
+  .chan { display: flex; align-items: center; gap: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 15px; padding: 13px 14px; text-decoration: none; }
+  .chan .av { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; font-size: 17px; background: var(--card2); color: var(--gold); flex: 0 0 auto; }
+  .chan .t { flex: 1; }
+  .chan .t b { display: block; font-size: 14.5px; }
+  .chan .t span { font-size: 12px; color: var(--dim); }
+  .chan .go { font-size: 12px; font-weight: 800; color: var(--gold); }
+  .chan.off .go { color: #6d7d8f; }
+
+  /* ---------- links ---------- */
+  .linkrow { display: flex; align-items: center; gap: 11px; padding: 12px 14px; text-decoration: none; border-bottom: 1px solid var(--line); }
+  .linkrow .ic { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--card2); font-size: 15px; font-weight: 800; flex: 0 0 auto; }
+  .linkrow .t { flex: 1; }
+  .linkrow .t b { display: block; font-size: 14px; }
+  .linkrow .t span { font-size: 11.5px; color: var(--dim); }
+  .linkrow .tag { font-size: 10.5px; font-weight: 800; color: var(--dim); border: 1px solid var(--line); border-radius: 999px; padding: 3px 8px; }
+  .linkrow .tag.paid { color: var(--gold); border-color: rgba(246,185,59,.4); }
+
+  /* ---------- player ---------- */
+  .player { position: fixed; inset: 0; z-index: 60; background: rgba(4,7,11,.97); display: flex; flex-direction: column; }
+  .player[hidden] { display: none; }
+  .phead { display: flex; align-items: center; gap: 10px; padding: 12px 14px; padding-top: max(12px, env(safe-area-inset-top)); border-bottom: 1px solid var(--line); }
+  .phead .pt { flex: 1; font-size: 14px; font-weight: 800; line-height: 1.3; }
+  .phead .ps { font-size: 11px; color: var(--dim); }
+  .closebtn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 18px; cursor: pointer; flex: 0 0 auto; }
+  .pbody { flex: 1; display: flex; flex-direction: column; justify-content: center; background: #000; position: relative; }
+  .pbody iframe, .pbody video { width: 100%; height: 100%; max-height: 100%; object-fit: contain; border: 0; display: block; background: #000; }
+  .pmsg { position: absolute; inset: auto 14px 14px; font-size: 12.5px; color: #ffd9a8; background: rgba(20,14,4,.9); border: 1px solid rgba(246,185,59,.35); border-radius: 11px; padding: 9px 11px; line-height: 1.6; }
+  .pmsg[hidden] { display: none; }
+  .pparts { display: flex; gap: 8px; overflow-x: auto; padding: 10px 14px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); scrollbar-width: none; }
+  .pparts::-webkit-scrollbar { display: none; }
+  .pparts .chip { font-size: 12px; }
+  .pparts[hidden] { display: none; }
+
+  .foot { text-align: center; color: #55636f; font-size: 11px; padding: 6px 16px 10px; line-height: 1.7; }
+  .toast { position: fixed; inset-inline: 14px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 90; background: #16202b; border: 1px solid var(--line); color: var(--ink); font-size: 13px; border-radius: 12px; padding: 11px 14px; opacity: 0; transform: translateY(8px); transition: .2s; pointer-events: none; }
+  .toast.on { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brandrow">
+    <div>
+      <div class="mark">كل حاجة</div>
+      <div class="sub">قنوات • أفلام • أعمالنا • قنواتي • لينكات</div>
+    </div>
+    <div class="grow"></div>
+    <button class="installbtn" id="installBtn" hidden>ثبّت التطبيق</button>
+  </div>
+  <nav class="tabs" id="tabs" role="tablist">
+    <button class="tab" role="tab" data-tab="tv" aria-selected="true">تلفزيون</button>
+    <button class="tab" role="tab" data-tab="films" aria-selected="false">أفلام</button>
+    <button class="tab" role="tab" data-tab="work" aria-selected="false">أعمالنا</button>
+    <button class="tab" role="tab" data-tab="mine" aria-selected="false">قنواتي</button>
+    <button class="tab" role="tab" data-tab="memes" aria-selected="false">ميمز</button>
+    <button class="tab" role="tab" data-tab="links" aria-selected="false">لينكات</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ============ تلفزيون ============ -->
+  <section id="sec-tv">
+    <div class="searchwrap"><input id="q-tv" type="search" placeholder="دوّر على قناة…" autocomplete="off"></div>
+    <div class="chips" id="chips-tv"></div>
+    <div class="grid" id="grid-tv"></div>
+    <div class="panel">
+      <h3>قنواتي المشترك فيها</h3>
+      <p>لو عندك لينك اشتراك (m3u) تقدر تشغّل قنواته هنا. القنوات دي بتعيش في الصفحة دي بس، وبتتمسح أول ما تقفل الصفحة أو تعمل تحديث، لأن لينك الاشتراك فيه بيانات حسابك.</p>
+      <input type="url" id="impUrl" placeholder="الينك… (https://...)" dir="ltr">
+      <textarea id="impText" placeholder="#EXTM3U&#10;#EXTINF:-1,اسم القناة&#10;https://..." dir="ltr"></textarea>
+      <div class="row">
+        <button class="btn primary" id="impGo">شغّل القنوات</button>
+        <button class="btn danger" id="impClear">اقفل القنوات المستوردة</button>
+      </div>
+      <div class="note warn" id="impNote" hidden></div>
+      <div class="note ok" id="impOk" hidden></div>
+    </div>
+  </section>
+
+  <!-- ============ أفلام ============ -->
+  <section id="sec-films" hidden>
+    <div class="searchwrap"><input id="q-films" type="search" placeholder="دوّر على فيلم…" autocomplete="off"></div>
+    <div class="chips" id="chips-films"></div>
+    <div class="grid" id="grid-films"></div>
+    <p class="foot">أفلامنا من إنتاجنا، والباقي أفلام ملك عام من أرشيف الإنترنت. مفيش أفلام مقرصنة.</p>
+  </section>
+
+  <!-- ============ أعمالنا ============ -->
+  <section id="sec-work" hidden>
+    <div class="sechead"><h2>أعمالنا</h2><span class="count" id="workCount"></span></div>
+    <div class="worklist" id="worklist"></div>
+  </section>
+
+  <!-- ============ قنواتي ============ -->
+  <section id="sec-mine" hidden>
+    <div class="sechead"><h2>قنواتي على يوتيوب</h2></div>
+    <div class="worklist" id="minelist"></div>
+  </section>
+
+  <!-- ============ ميمز ============ -->
+  <section id="sec-memes" hidden>
+    <div class="sechead"><h2>ميمز</h2></div>
+    <div class="worklist">
+      <div class="work">
+        <div class="kind">MEME ZAWY</div>
+        <h3>ميم زاوي</h3>
+        <p>ميمز مصرية قصيرة. الميمز بتتعمل هنا وبتتبعتلك فايل جاهز، وانت بتنشرها بنفسك على حسابك.</p>
+        <div class="wlinks"><span class="nolink">مفيش حساب عام للقناة لحد دلوقتي — أول ما نعمل حساب، اللينك هيتحط هنا</span></div>
+      </div>
+      <div class="work">
+        <div class="kind">إزاي ننشر</div>
+        <h3>الطريقة اللي ماشية</h3>
+        <p>بنكتب النكتة، بنعمل الفيديو، وبنبعتلك الفيديو مع الكابشن والهاشتاجات. انت بتضيف الموسيقى وبتنشر.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ لينكات ============ -->
+  <section id="sec-links" hidden>
+    <div class="sechead"><h2>لينكات</h2></div>
+    <div id="linkslist"></div>
+    <p class="foot">كل اللينكات دي لمواقع رسمية. اللي مكتوب عليه «باشتراك» محتاج حساب مدفوع عند الخدمة نفسها.</p>
+  </section>
+</main>
+
+<div class="player" id="player" hidden>
+  <div class="phead">
+    <button class="closebtn" id="pclose" aria-label="اقفل">✕</button>
+    <div class="grow">
+      <div class="pt" id="ptitle"></div>
+      <div class="ps" id="psub"></div>
+    </div>
+  </div>
+  <div class="pbody" id="pbody">
+    <div class="pmsg" id="pmsg" hidden></div>
+  </div>
+  <div class="pparts" id="pparts" hidden></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ================= data ================= */
+  var CHANNELS = [{"i":0,"name":"القاهرة الإخبارية","cat":"أخبار","vid":"6dcQ5sh99YQ","hls":"","kind":"tv"},{"i":1,"name":"القاهرة والناس","cat":"أخبار","vid":"RBYbt3n9Zs8","hls":"","kind":"tv"},{"i":2,"name":"الجزيرة","cat":"أخبار","vid":"FelGGahCbS8","hls":"","kind":"tv"},{"i":3,"name":"الجزيرة مباشر","cat":"أخبار","vid":"N8xxOD0nT1Y","hls":"https://live-hls-web-ajm.getaj.net/AJM/index.m3u8","kind":"tv"},{"i":4,"name":"العربية","cat":"أخبار","vid":"n7eQejkXbnM","hls":"https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8","kind":"tv"},{"i":5,"name":"الحدث","cat":"أخبار","vid":"au8t81S0tag","hls":"","kind":"tv"},{"i":6,"name":"سكاي نيوز عربية","cat":"أخبار","vid":"ppgTP8xQQsM","hls":"https://stream.skynewsarabia.com/hls/sna.m3u8","kind":"tv"},{"i":7,"name":"الميادين مباشر","cat":"أخبار","vid":"oIuWBQeglfs","hls":"","kind":"tv"},{"i":8,"name":"الغد","cat":"أخبار","vid":"znJ65fwxiFI","hls":"","kind":"tv"},{"i":9,"name":"العربي","cat":"أخبار","vid":"WwlejPAe7tY","hls":"","kind":"tv"},{"i":10,"name":"الإخبارية","cat":"أخبار","vid":"iw0YDBYgaUU","hls":"","kind":"tv"},{"i":11,"name":"رؤيا","cat":"أخبار","vid":"A1cZxijueg4","hls":"","kind":"tv"},{"i":12,"name":"المؤسس عثمان","cat":"دراما","vid":"Wt_lEPRI3sw","hls":"","kind":"tv"},{"i":13,"name":"إخوتي","cat":"دراما","vid":"lauL4nR__Q4","hls":"","kind":"tv"},{"i":14,"name":"وطنية دراما","cat":"دراما","vid":"gykVPV7Ww3k","hls":"","kind":"tv"},{"i":15,"name":"Warner Bros","cat":"أفلام","vid":"2JdYr_l-twc","hls":"","kind":"tv"},{"i":16,"name":"بيبي باص عربي","cat":"أطفال","vid":"M9LgpvgJW74","hls":"","kind":"tv"},{"i":17,"name":"ليا تشا تشا","cat":"أطفال","vid":"fLYrVGrCj5s","hls":"","kind":"tv"},{"i":18,"name":"الرياضية المغربية","cat":"رياضة","vid":"","hls":"","kind":"tv"},{"i":19,"name":"قناة القرآن الكريم","cat":"قرآن","vid":"IsJTAdC3-Jw","hls":"","kind":"tv"},{"i":20,"name":"CNBC عربية","cat":"اقتصاد","vid":"OLbqCS3OrPM","hls":"","kind":"tv"},{"i":21,"name":"الشرق بلومبرغ","cat":"اقتصاد","vid":"f6VpkfV7m4Y","hls":"","kind":"tv"},{"i":22,"name":"العربية Business","cat":"اقتصاد","vid":"27TJ45U-HJ8","hls":"","kind":"tv"},{"i":23,"name":"BBC عربي","cat":"عالمي","vid":"O1pGmVtj2Y8","hls":"","kind":"tv"},{"i":24,"name":"DW عربية","cat":"عالمي","vid":"AGkp2AL8e7o","hls":"https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8","kind":"tv"},{"i":25,"name":"فرانس 24","cat":"عالمي","vid":"93g513Uth98","hls":"https://static.france24.com/live/F24_AR_HI_HLS/live_web.m3u8","kind":"tv"},{"i":26,"name":"مونت كارلو الدولية","cat":"راديو","vid":"zP95pzO99zw","hls":"","kind":"radio"}];
+  var LINKS = [{"name":"شاهد VIP","sub":"مسلسلات وأفلام ورياضة — اشتراك من شاهد","url":"https://shahid.mbc.net","g":"paid","ic":"▶"},{"name":"نتفليكس","sub":"أفلام ومسلسلات — اشتراك من نتفليكس","url":"https://www.netflix.com","g":"paid","ic":"N"},{"name":"OSN+","sub":"أفلام ومسلسلات — اشتراك من OSN","url":"https://www.osnplus.com","g":"paid","ic":"O"},{"name":"TOD","sub":"رياضة وأفلام — اشتراك من TOD","url":"https://www.tod.tv","g":"paid","ic":"T"},{"name":"يوتيوب","sub":"القنوات الرسمية والبث المباشر المجاني","url":"https://www.youtube.com","g":"free","ic":"Y"},{"name":"شاهد المجاني","sub":"مسلسلات وأفلام مجانية على شاهد","url":"https://shahid.mbc.net/ar/free","g":"free","ic":"ش"},{"name":"دايلي موشن","sub":"فيديوهات وبث مباشر مجاني","url":"https://www.dailymotion.com","g":"free","ic":"d"},{"name":"فيميو","sub":"فيديوهات مجانية","url":"https://vimeo.com","g":"free","ic":"V"},{"name":"تويتش","sub":"بث مباشر مجاني للألعاب والرياضة","url":"https://www.twitch.tv","g":"free","ic":"T"},{"name":"الجزيرة","sub":"البث المباشر من موقع الجزيرة","url":"https://www.aljazeera.net/live","g":"free","ic":"ج"},{"name":"DW عربية","sub":"البث المباشر من موقع DW","url":"https://www.dw.com/ar/live-tv/channel-arabic","g":"free","ic":"D"},{"name":"فرانس 24","sub":"البث المباشر من موقع فرانس 24","url":"https://www.france24.com/ar/live","g":"free","ic":"F"},{"name":"سكاي نيوز عربية","sub":"البث المباشر من موقع سكاي نيوز","url":"https://www.skynewsarabia.com/live","g":"free","ic":"S"}];
+  var FILMS = [{"id":"qadesh","ar":"معركة قادش","en":"The Battle of Qadesh","year":2026,"cat":"أفلامنا","kind":"yt","poster":"https://i.ytimg.com/vi/2pTHRrWor6Q/hqdefault.jpg","src":"","dur":"","desc":"رمسيس التاني في السنة الخامسة من حكمه، وجاسوسين من البدو بيقولوا له إن ملك الحيثيين لسه بعيد. الحكاية في ٣ أجزاء.","vertical":true,"soon":false,"parts":[{"id":"2pTHRrWor6Q","name":"الجزء ١ — أول معاهدة سلام في التاريخ"},{"id":"gO0UTVdEHHY","name":"الجزء ٢ — رمسيس وحده في وسط جيش"},{"id":"ua4TzVxOfSY","name":"الجزء ٣ — الورقة اللي غيّرت التاريخ"}]},{"id":"ly1","ar":"البيت مش فاضي — الحمام كان فيه حد","en":"Layl Masr","year":2026,"cat":"ليل مصر","kind":"yt","poster":"https://i.ytimg.com/vi/W6-yKR2z7-A/hqdefault.jpg","src":"","dur":"","desc":"الحلقة الثانية من سلسلة البيت مش فاضي.","vertical":false,"soon":false,"parts":[]},{"id":"ly2","ar":"موبايلي رن الساعة ٣ والرقم باسم ماما","en":"Layl Masr","year":2026,"cat":"ليل مصر","kind":"yt","poster":"https://i.ytimg.com/vi/bPgkG2vildg/hqdefault.jpg","src":"","dur":"","desc":"ماما ماتت من سنتين، والرقم لسه محفوظ باسمها.","vertical":false,"soon":false,"parts":[]},{"id":"ly3","ar":"المصعد وقف على الدور ١٣","en":"Layl Masr","year":2026,"cat":"ليل مصر","kind":"yt","poster":"https://i.ytimg.com/vi/mmGDTLNieE4/hqdefault.jpg","src":"","dur":"","desc":"ومفيش دور ١٣ في العمارة أصلًا.","vertical":false,"soon":false,"parts":[]},{"id":"ly4","ar":"تاكسي الفجر اللي مفيهوش سواق","en":"Layl Masr","year":2026,"cat":"ليل مصر","kind":"yt","poster":"https://i.ytimg.com/vi/wpQzR65mzcY/hqdefault.jpg","src":"","dur":"","desc":"إنت التالت اللي مبيوصلش.","vertical":false,"soon":false,"parts":[]},{"id":"ly5","ar":"أنا مستنيكي من زمان — سارة وصوت أمها","en":"Layl Masr","year":2026,"cat":"ليل مصر","kind":"yt","poster":"https://i.ytimg.com/vi/h0773Efa3hY/hqdefault.jpg","src":"","dur":"","desc":"مستوحاة من قصة حقيقية.","vertical":false,"soon":false,"parts":[]},{"id":"ly6","ar":"كل ما ألتفت مفيش حد.. بس خطوتين ورايا","en":"Layl Masr","year":2026,"cat":"ليل مصر","kind":"yt","poster":"https://i.ytimg.com/vi/UD-TBleYb8k/hqdefault.jpg","src":"","dur":"","desc":"خطوتين بيمشوا معايا بالظبط.","vertical":false,"soon":false,"parts":[]},{"id":"ly7","ar":"تليفون الشقة المقفولة بيرن كل ليلة ٣ الفجر","en":"Layl Masr","year":2026,"cat":"ليل مصر","kind":"yt","poster":"https://i.ytimg.com/vi/EPIDMgAU19M/hqdefault.jpg","src":"","dur":"","desc":"والخط مفصول من ١٥ سنة.","vertical":false,"soon":false,"parts":[]},{"id":"ly8","ar":"بينادوني بصوت أمي كل ليلة","en":"Layl Masr","year":2026,"cat":"ليل مصر","kind":"yt","poster":"https://i.ytimg.com/vi/OcOCPpVvWPE/hqdefault.jpg","src":"","dur":"","desc":"وأمي نايمة جنبي.","vertical":false,"soon":false,"parts":[]},{"id":"ainjalut","ar":"عين جالوت","en":"Ain Jalut","year":2026,"cat":"أفلامنا","kind":"yt","poster":"","src":"","dur":"","desc":"المماليك وهولاكو — من إنتاجنا.","vertical":false,"soon":true,"parts":[]},{"id":"madina","ar":"الخريطة والمدينة المفقودة","en":"The Map and the Lost City","year":2026,"cat":"أفلامنا","kind":"yt","poster":"","src":"","dur":"","desc":"حلقة من ليل مصر — من إنتاجنا.","vertical":false,"soon":true,"parts":[]},{"id":"nosferatu","ar":"نوسفيراتو","en":"Nosferatu","year":1922,"cat":"رعب","kind":"mp4","poster":"https://archive.org/services/img/Nosferatu_most_complete_version_93_mins.","src":"https://archive.org/download/Nosferatu_most_complete_version_93_mins./Nosferatu_1922_Symphony_of_Horror_512kb.mp4","dur":"٩٣ د","desc":"الفيلم اللي أسّس كل أفلام مصاصي الدماء. كونت أورلوك بيوصل بلدة صغيرة وبيجيب معاه الطاعون. صامت.","vertical":false,"soon":false,"parts":[]},{"id":"caligari","ar":"كابينة الدكتور كاليجاري","en":"The Cabinet of Dr. Caligari","year":1919,"cat":"رعب","kind":"mp4","poster":"https://archive.org/services/img/DasKabinettdesDoktorCaligariTheCabinetofDrCaligari","src":"https://archive.org/download/DasKabinettdesDoktorCaligariTheCabinetofDrCaligari/The_Cabinet_of_Dr._Caligari_512kb.mp4","dur":"٥١ د","desc":"قاتل بيمشي نايم وطبيب مجنون. أشهر فيلم تعبيري ألماني، وديكوراته مرسومة بإيد رسّامين. صامت.","vertical":false,"soon":false,"parts":[]},{"id":"carnival","ar":"كارنيفال أوف سولز","en":"Carnival of Souls","year":1962,"cat":"رعب","kind":"mp4","poster":"https://archive.org/services/img/CarnivalofSouls","src":"https://archive.org/download/CarnivalofSouls/CarnivalOfSouls_512kb.mp4","dur":"٨٣ د","desc":"ست بتنجذب لجنينة مهجورة بعد حادثة عربية، واللي حواليها مش زي ما بيبانوا.","vertical":false,"soon":false,"parts":[]},{"id":"notld","ar":"ليلة الموتى الأحياء","en":"Night of the Living Dead","year":1968,"cat":"رعب","kind":"mp4","poster":"https://archive.org/services/img/Night.Of.The.Living.Dead_1080p","src":"https://archive.org/download/Night.Of.The.Living.Dead_1080p/NightOfTheLivingDead_DVD5_512kb.mp4","dur":"٩٥ د","desc":"الأساس اللي كل أفلام الزومبي اتبنت عليه: ناس محصورين في بيت ريفي والموتى بيقوموا برة.","vertical":false,"soon":false,"parts":[]},{"id":"phantom","ar":"شبح الأوبرا","en":"The Phantom of the Opera","year":1925,"cat":"رعب","kind":"mp4","poster":"https://archive.org/services/img/ThePhantomoftheOpera","src":"https://archive.org/download/ThePhantomoftheOpera/Phantom_of_the_Opera_512kb.mp4","dur":"١٠٦ د","desc":"الوجه المشوّه اللي عايش تحت دار الأوبرا، والفتاة اللي بيحبها. صامت.","vertical":false,"soon":false,"parts":[]},{"id":"littleshop","ar":"دكان الرعب الصغير","en":"The Little Shop of Horrors","year":1960,"cat":"كوميديا","kind":"mp4","poster":"https://archive.org/services/img/The_Little_Shop_of_Horrors.mpeg","src":"https://archive.org/download/The_Little_Shop_of_Horrors.mpeg/The_Little_Shop_of_Horrors_512kb.mp4","dur":"٧٢ د","desc":"بائع في دكان زهور بيربي نبتة بتاكل لحمة بشرية. كوميديا سوداء من إخراج روجر كورمان.","vertical":false,"soon":false,"parts":[]},{"id":"general","ar":"الجنرال","en":"The General","year":1926,"cat":"كوميديا","kind":"mp4","poster":"https://archive.org/services/img/The_General_Buster_Keaton","src":"https://archive.org/download/The_General_Buster_Keaton/The_General_512kb.mp4","dur":"٧٩ د","desc":"باستر كيتون مهندس قطارات بيروح ورا قطره المسروق وحبيبته. صامت.","vertical":false,"soon":false,"parts":[]},{"id":"sherlockjr","ar":"شيرلوك جونيور","en":"Sherlock Jr.","year":1924,"cat":"كوميديا","kind":"mp4","poster":"https://archive.org/services/img/MyMovie_20190318","src":"https://archive.org/download/MyMovie_20190318/My%20Movie.mp4","dur":"٤٥ د","desc":"عامل سينما بيحلم إنه محقق، وبيدخل جوه الفيلم نفسه. صامت.","vertical":false,"soon":false,"parts":[]},{"id":"hisgirl","ar":"فتاة الجمعة","en":"His Girl Friday","year":1940,"cat":"كوميديا","kind":"mp4","poster":"https://archive.org/services/img/his_girl_friday","src":"https://archive.org/download/his_girl_friday/his_girl_friday_512kb.mp4","dur":"٩٢ د","desc":"صحفية قررت تسيب الشغل وتتجوز، ورئيس تحريرها بيلعب عليها عشان ترجع.","vertical":false,"soon":false,"parts":[]},{"id":"stranger","ar":"الغريب","en":"The Stranger","year":1946,"cat":"دراما","kind":"mp4","poster":"https://archive.org/services/img/TheStranger_0","src":"https://archive.org/download/TheStranger_0/The_Stranger_512kb.mp4","dur":"٩٥ د","desc":"ضابط نازي هارب بيتخبى في بلدة أمريكية هادية، وكل حاجة بتبدأ تنكشف.","vertical":false,"soon":false,"parts":[]},{"id":"meetjohndoe","ar":"قابل جون دو","en":"Meet John Doe","year":1941,"cat":"دراما","kind":"mp4","poster":"https://archive.org/services/img/meet_john_doe","src":"https://archive.org/download/meet_john_doe/meet_john_doe_512kb.mp4","dur":"١٢٣ د","desc":"صحفي بيكتب خطاب وهمي من مواطن غاضب، والخطاب بيقلب لحملة شعبية.","vertical":false,"soon":false,"parts":[]},{"id":"detour","ar":"خدعة","en":"Detour","year":1945,"cat":"دراما","kind":"mp4","poster":"https://archive.org/services/img/Detour","src":"https://archive.org/download/Detour/Detour_512kb.mp4","dur":"٦٧ د","desc":"عازف بيانو عالطريق، وست وموت وجريمة. فيلم نوار رخيص الميزانية وبقى كلاسيكي.","vertical":false,"soon":false,"parts":[]},{"id":"potemkin","ar":"المدرعة بوتمكين","en":"Battleship Potemkin","year":1925,"cat":"تاريخ","kind":"mp4","poster":"https://archive.org/services/img/BattleshipPotemkin","src":"https://archive.org/download/BattleshipPotemkin/Battleship_Potemkin_512kb.mp4","dur":"٧٣ د","desc":"ثورة بحّارة على ضباطهم، ومشهد سلّم أوديسا الشهير. صامت.","vertical":false,"soon":false,"parts":[]},{"id":"plan9","ar":"خطة ٩ من الفضاء","en":"Plan 9 from Outer Space","year":1959,"cat":"خيال علمي","kind":"mp4","poster":"https://archive.org/services/img/774-plan-9-from-outer-space","src":"https://archive.org/download/774-plan-9-from-outer-space/774-Plan9FromOuterSpace.mp4","dur":"٧٩ د","desc":"سيئ السمعة لدرجة إنه بقى محبوب: كائنات فضائية بتصحّي الموتى.","vertical":false,"soon":false,"parts":[]}];
+  var SERVICES = [{"n":"نتفليكس","s":"netflix.com/eg","u":"https://www.netflix.com/eg/","c":"#e50914"},{"n":"برايم فيديو","s":"primevideo.com","u":"https://www.primevideo.com/","c":"#00a8e1"},{"n":"شاهد","s":"shahid.mbc.net","u":"https://shahid.mbc.net/","c":"#00c2a8"},{"n":"ديزني+","s":"disneyplus.com","u":"https://www.disneyplus.com/","c":"#1f6df5"},{"n":"OSN+","s":"osnplus.com","u":"https://www.osnplus.com/","c":"#f0a500"},{"n":"أبل TV","s":"tv.apple.com/eg","u":"https://tv.apple.com/eg","c":"#9a9a9a"},{"n":"TOD","s":"tod.tv","u":"https://www.tod.tv/","c":"#ff5a1f"},{"n":"يوتيوب أفلام","s":"youtube.com","u":"https://www.youtube.com/feed/storefront","c":"#ff0033"}];
+
+  /* my own YouTube channels */
+  var MINE = [
+    {name:'ليل مصر', av:'ليل', what:'قصص رعب مصرية — حلقات طويلة و شورتس', url:'https://www.youtube.com/@LaylMasr'},
+    {name:'هل تعلم', av:'؟', what:'معلومة كل يوم في شورت', url:'https://www.youtube.com/channel/UCVp9HYKwnHsY-4NKsGBZ3aQ'},
+    {name:'فنّوك وزوزو', av:'ف', what:'كرتون أطفال — حكايات من تأليفنا', url:'https://www.youtube.com/channel/UCyXaNoDq6yPSYx12leUDJiw'},
+    {name:'ميم زاوي', av:'م', what:'ميمز مصرية — لسه مفيش حساب عام', url:''}
+  ];
+
+  /* portfolio */
+  var WORK = [
+    {kind:'فيلم — جزئين', title:'معركة قادش', desc:'رمسيس التاني وجاسوسين من البدو، وأول معاهدة سلام في التاريخ. فيلم من إنتاجنا.', links:[
+      {n:'الجزء ١ — أول معاهدة سلام في التاريخ', u:'https://youtu.be/2pTHRrWor6Q'},
+      {n:'الجزء ٢ — رمسيس وحده في وسط جيش', u:'https://youtu.be/gO0UTVdEHHY'},
+      {n:'الجزء ٣ — الورقة اللي غيّرت التاريخ', u:'https://youtu.be/ua4TzVxOfSY'}
+    ]},
+    {kind:'سلسلة رعب — ليل مصر', title:'حلقات ليل مصر', desc:'قصص رعب مصرية بصوت راوي، كل حلقة قصة لوحدها.', episodes:true},
+    {kind:'إعلان — محل ورد', title:'إعلان كيان فلاورز', desc:'إعلان لمحل ورد في كفر الدوار، بكلام المحل وأرقام التواصل في الآخر.', links:[]},
+    {kind:'إعلان — براند متخترع', title:'إعلان «دوشة» شيبسي', desc:'كانز شيبسي بطعم الشطة. نسختين: واحدة ضجة وواحدة هادية.', links:[]},
+    {kind:'فيلم — قيد الإنتاج', title:'عين جالوت', desc:'المماليك وهولاكو. لسه بيتعمل.', links:[]},
+    {kind:'فيلم — قيد الإنتاج', title:'الخريطة والمدينة المفقودة', desc:'حلقة من عالم ليل مصر. لسه بتتعمل.', links:[]}
+  ];
+
+  /* ================= helpers ================= */
+  var $ = function(s){ return document.querySelector(s); };
+  function el(tag, cls, txt){ var e=document.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e; }
+  function ytId(f){ if(f.parts && f.parts.length) return f.parts[0].id; var m=String(f.poster||'').match(/\/vi\/([^/]+)\//); return m?m[1]:''; }
+  function thumb(id){ return id ? 'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg' : ''; }
+  var toastT;
+  function toast(msg){ var t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(function(){ t.classList.remove('on'); }, 2600); }
+
+  /* ================= state ================= */
+  var state = { tab:'tv', q:{tv:'',films:''}, cat:{tv:'الكل',films:'الكل'} };
+  var imported = [];   /* session-only, never persisted */
+
+  /* ================= tabs ================= */
+  var TABS=['tv','films','work','mine','memes','links'];
+  function activateTab(name, push){
+    if(TABS.indexOf(name)<0) name='tv';
+    state.tab=name;
+    Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(x){ x.setAttribute('aria-selected', String(x.dataset.tab===name)); });
+    TABS.forEach(function(t){ $('#sec-'+t).hidden = (t!==name); });
+    if(push && location.hash!=='#'+name){ try{ history.replaceState(null,'','#'+name); }catch(e){ location.hash=name; } }
+    window.scrollTo({top:0});
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(b){
+    b.addEventListener('click', function(){ activateTab(b.dataset.tab, true); });
+  });
+  window.addEventListener('hashchange', function(){ activateTab(String(location.hash||'').replace('#',''), false); });
+
+  /* ================= TV ================= */
+  var TV_CATS=['الكل'].concat(uniq(CHANNELS.map(function(c){return c.cat;})));
+  function uniq(a){ var o=[],s={}; a.forEach(function(x){ if(!s[x]){s[x]=1;o.push(x);} }); return o; }
+
+  function renderChips(host, cats, which){
+    host.innerHTML='';
+    cats.forEach(function(c){
+      var b=el('button','chip',c);
+      b.setAttribute('aria-pressed', String(state.cat[which]===c));
+      b.addEventListener('click', function(){ state.cat[which]=c; renderChips(host,cats,which); which==='tv'?renderTV():renderFilms(); });
+      host.appendChild(b);
+    });
+  }
+
+  function chanCard(c){
+    var b=el('button','card');
+    var th=el('div','thumb');
+    var id=c.vid||'';
+    if(id){
+      var img=el('img'); img.loading='lazy'; img.src=thumb(id); img.alt=c.name;
+      img.addEventListener('error', function(){
+        if(img.dataset.step==='1'){ img.dataset.step='2'; img.src='https://i.ytimg.com/vi/'+id+'/mqdefault.jpg'; }
+        else if(img.dataset.step!=='2'){ img.dataset.step='1'; img.src='https://i.ytimg.com/vi/'+id+'/0.jpg'; }
+        else { img.remove(); th.appendChild(el('div','ph','قناة')); }
+      });
+      th.appendChild(img);
+    }
+    else th.appendChild(el('div','ph','قناة'));
+    var badge=el('span','badge'+(c.hls?' live':''), c.hls?'مباشر':'يوتيوب');
+    th.appendChild(badge);
+    var body=el('div','cbody');
+    body.appendChild(el('div','cname',c.name));
+    var meta=el('div','cmeta');
+    meta.appendChild(el('span',null,c.cat));
+    if(c.imp) meta.appendChild(el('span',null,'مستوردة'));
+    body.appendChild(meta);
+    b.appendChild(th); b.appendChild(body);
+    b.addEventListener('click', function(){ playChannel(c); });
+    return b;
+  }
+
+  function renderTV(){
+    var grid=$('#grid-tv'); grid.innerHTML='';
+    var q=state.q.tv.trim().toLowerCase();
+    var list=CHANNELS.concat(imported).filter(function(c){
+      if(state.cat.tv!=='الكل' && c.cat!==state.cat.tv) return false;
+      if(q && c.name.toLowerCase().indexOf(q)<0) return false;
+      return true;
+    });
+    if(!list.length){ grid.appendChild(el('div','empty','مفيش قناة بالاسم ده.')); return; }
+    list.forEach(function(c){ grid.appendChild(chanCard(c)); });
+  }
+
+  /* ================= films ================= */
+  var FILM_CATS=['الكل'].concat(uniq(FILMS.map(function(f){return f.cat;})));
+
+  function filmCard(f){
+    var b=el('button','card');
+    var th=el('div','thumb');
+    if(f.poster){ var img=el('img'); img.loading='lazy'; img.src=f.poster; img.alt=f.ar; th.appendChild(img); }
+    else th.appendChild(el('div','ph','فيلم'));
+    if(f.soon) th.appendChild(el('span','badge soon','قريبًا'));
+    else if(f.kind==='mp4') th.appendChild(el('span','badge','ملك عام'));
+    var body=el('div','cbody');
+    body.appendChild(el('div','cname',f.ar));
+    var meta=el('div','cmeta');
+    meta.appendChild(el('span',null,f.cat));
+    meta.appendChild(el('span',null,String(f.year||'')));
+    if(f.dur) meta.appendChild(el('span',null,f.dur));
+    body.appendChild(meta);
+    b.appendChild(th); b.appendChild(body);
+    if(!f.soon) b.addEventListener('click', function(){ playFilm(f); });
+    else b.style.opacity='.55', b.style.cursor='default';
+    return b;
+  }
+
+  function renderFilms(){
+    var grid=$('#grid-films'); grid.innerHTML='';
+    var q=state.q.films.trim().toLowerCase();
+    var list=FILMS.filter(function(f){
+      if(state.cat.films!=='الكل' && f.cat!==state.cat.films) return false;
+      if(q && (f.ar+' '+(f.en||'')).toLowerCase().indexOf(q)<0) return false;
+      return true;
+    });
+    if(!list.length){ grid.appendChild(el('div','empty','مفيش فيلم بالاسم ده.')); return; }
+    list.forEach(function(f){ grid.appendChild(filmCard(f)); });
+  }
+
+  /* ================= work ================= */
+  function renderWork(){
+    var host=$('#worklist'); host.innerHTML='';
+    var done=0;
+    WORK.forEach(function(w){
+      var box=el('div','work');
+      box.appendChild(el('div','kind',w.kind));
+      box.appendChild(el('h3',null,w.title));
+      box.appendChild(el('p',null,w.desc));
+      var links=w.links||[];
+      if(w.episodes){
+        links = FILMS.filter(function(f){ return f.cat==='ليل مصر'; }).map(function(f){ return {n:f.ar, u:'https://youtu.be/'+ytId(f)}; });
+      }
+      var row=el('div','wlinks');
+      if(links.length){
+        links.forEach(function(l){
+          var a=el('a','wlink',l.n); a.href=l.u; a.target='_blank'; a.rel='noopener noreferrer';
+          row.appendChild(a);
+        });
+        done++;
+      } else {
+        row.appendChild(el('span','nolink','مفيش لينك منشور لسه'));
+      }
+      box.appendChild(row);
+      host.appendChild(box);
+    });
+    $('#workCount').textContent = WORK.length+' عمل';
+  }
+
+  /* ================= mine ================= */
+  function renderMine(){
+    var host=$('#minelist'); host.innerHTML='';
+    MINE.forEach(function(m){
+      var a=el(m.url?'a':'div','chan'+(m.url?'':' off'));
+      if(m.url){ a.href=m.url; a.target='_blank'; a.rel='noopener noreferrer'; }
+      a.appendChild(el('div','av',m.av));
+      var t=el('div','t');
+      t.appendChild(el('b',null,m.name));
+      t.appendChild(el('span',null,m.what));
+      a.appendChild(t);
+      a.appendChild(el('div','go',m.url?'افتح القناة':'لسه مفيش لينك'));
+      host.appendChild(a);
+    });
+  }
+
+  /* ================= links ================= */
+  function linkRow(o, tag){
+    var a=el('a','linkrow');
+    a.href=o.url; a.target='_blank'; a.rel='noopener noreferrer';
+    var ic=el('div','ic',((o.name||o.n||'?').trim().charAt(0)));
+    a.appendChild(ic);
+    var t=el('div','t');
+    t.appendChild(el('b',null,o.name||o.n));
+    t.appendChild(el('span',null,o.sub||o.s||''));
+    a.appendChild(t);
+    if(tag) a.appendChild(el('span','tag'+(tag==='باشتراك'?' paid':''),tag));
+    return a;
+  }
+
+  function renderLinks(){
+    var host=$('#linkslist'); host.innerHTML='';
+    function group(title, rows){
+      if(!rows.length) return;
+      var h=el('div','sechead'); h.appendChild(el('h2',null,title)); host.appendChild(h);
+      var wrap=el('div'); wrap.style.cssText='background:var(--card);border:1px solid var(--line);border-radius:15px;margin:8px 14px 14px;overflow:hidden';
+      rows.forEach(function(r){ wrap.appendChild(r); });
+      host.appendChild(wrap);
+    }
+    var mine=MINE.filter(function(m){return m.url;}).map(function(m){ return linkRow({name:m.name, sub:m.what, url:m.url, ic:'▶'}, ''); });
+    var free=LINKS.filter(function(l){return l.g==='free';}).map(function(l){ return linkRow(l,'مجاني'); });
+    var paid=LINKS.filter(function(l){return l.g==='paid';}).map(function(l){ return linkRow(l,'باشتراك'); });
+    var svc=SERVICES.map(function(s){ return linkRow({name:s.n, sub:s.s, url:s.u, ic:'▶'}, ''); });
+    group('قنواتي', mine);
+    group('مجاني', free);
+    group('باشتراك', paid);
+    group('خدمات أفلام رسمية', svc);
+  }
+
+  /* ================= player ================= */
+  var player=$('#player'), pbody=$('#pbody'), pparts=$('#pparts'), pmsg=$('#pmsg'), ptitle=$('#ptitle'), psub=$('#psub');
+
+  function closePlayer(){
+    player.hidden=true;
+    pbody.querySelectorAll('iframe,video').forEach(function(n){ n.remove(); });
+    pmsg.hidden=true; pmsg.textContent='';
+    pparts.hidden=true; pparts.innerHTML='';
+    pbody.classList.remove('vertical');
+  }
+  $('#pclose').addEventListener('click', closePlayer);
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !player.hidden) closePlayer(); });
+
+  function msg(t){ pmsg.textContent=t; pmsg.hidden=false; }
+
+  function ytFrame(id, vertical){
+    var f=document.createElement('iframe');
+    f.src='https://www.youtube.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1&modestbranding=1';
+    f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    f.allowFullscreen=true; f.referrerPolicy='strict-origin-when-cross-origin';
+    if(vertical) pbody.classList.add('vertical');
+    pbody.appendChild(f);
+  }
+
+  var hlsLoading=null;
+  function loadHls(){
+    if(window.Hls) return Promise.resolve(window.Hls);
+    if(hlsLoading) return hlsLoading;
+    hlsLoading=new Promise(function(res, rej){
+      var s=document.createElement('script');
+      s.src='https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js';
+      s.onload=function(){ res(window.Hls); };
+      s.onerror=function(){ rej(new Error('hls')); };
+      document.head.appendChild(s);
+    });
+    return hlsLoading;
+  }
+
+  function hlsPlay(url, onFail){
+    var v=document.createElement('video');
+    v.controls=true; v.autoplay=true; v.playsInline=true; v.setAttribute('playsinline','');
+    pbody.appendChild(v);
+    var settled=false;
+    function fail(){ if(settled) return; settled=true; v.remove(); onFail(); }
+    if(v.canPlayType('application/vnd.apple.mpegurl')){
+      v.src=url;
+      v.addEventListener('error', fail, {once:true});
+      v.play().catch(function(){});
+      setTimeout(function(){ if(!settled && v.currentTime===0) fail(); }, 6000);
+      return;
+    }
+    loadHls().then(function(Hls){
+      if(Hls && Hls.isSupported()){
+        var h=new Hls({lowLatencyMode:true});
+        h.loadSource(url); h.attachMedia(v);
+        h.on(Hls.Events.ERROR, function(_e,data){ if(data && data.fatal) fail(); });
+        v.play().catch(function(){});
+        setTimeout(function(){ if(!settled && v.currentTime===0) fail(); }, 8000);
+      } else fail();
+    }).catch(fail);
+  }
+
+  function playChannel(c){
+    closePlayer(); player.hidden=false;
+    ptitle.textContent=c.name; psub.textContent=c.cat+(c.imp?' — قناة مستوردة':' — بث رسمي');
+    var started=false;
+    if(c.hls){
+      hlsPlay(c.hls, function(){
+        if(c.vid){ ytFrame(c.vid); msg('البث المباشر مش راضي يشتغل هنا، شغّلناه من يوتيوب.'); }
+        else msg('البث مش شغال دلوقتي. جرّب تاني بعد شوية.');
+      });
+      started=true;
+    }
+    if(!started && c.vid) ytFrame(c.vid);
+    if(!started && !c.vid) msg('القناة دي ملهاش لينك بث.');
+  }
+
+  function playFilm(f){
+    closePlayer(); player.hidden=false;
+    ptitle.textContent=f.ar;
+    psub.textContent=[f.cat, f.year, f.dur].filter(Boolean).join(' • ');
+    if(f.kind==='mp4' && f.src){
+      var v=document.createElement('video');
+      v.controls=true; v.autoplay=true; v.playsInline=true; v.setAttribute('playsinline','');
+      v.src=f.src;
+      v.addEventListener('error', function(){ msg('الفيديو مش راضي يشتغل من أرشيف الإنترنت. جرّب تاني.'); }, {once:true});
+      pbody.appendChild(v);
+      v.play().catch(function(){});
+      return;
+    }
+    var parts=f.parts&&f.parts.length?f.parts:[{id:ytId(f), name:f.ar}];
+    if(!parts[0].id){ msg('مفيش لينك للفيلم ده لسه.'); return; }
+    ytFrame(parts[0].id, !!f.vertical);
+    if(parts.length>1){
+      pparts.hidden=false;
+      parts.forEach(function(p,i){
+        var b=el('button','chip',p.name);
+        b.setAttribute('aria-pressed', String(i===0));
+        b.addEventListener('click', function(){
+          pbody.querySelectorAll('iframe,video').forEach(function(n){ n.remove(); });
+          pmsg.hidden=true; pbody.classList.remove('vertical');
+          ytFrame(p.id, !!f.vertical);
+          Array.prototype.forEach.call(pparts.children, function(x){ x.setAttribute('aria-pressed', String(x===b)); });
+        });
+        pparts.appendChild(b);
+      });
+    }
+  }
+
+  /* ================= session-only import ================= */
+  var SUBKEY='qn.sub';   /* old builds stored the playlist here — we only ever delete it */
+
+  function purgeLegacy(){
+    try { localStorage.removeItem(SUBKEY); localStorage.removeItem('qn.imported'); } catch(e){}
+  }
+
+  function parseM3U(text){
+    var out=[], lines=String(text).split(/\r?\n/), name=null;
+    for(var i=0;i<lines.length;i++){
+      var L=lines[i].trim();
+      if(!L) continue;
+      if(L.indexOf('#EXTINF')===0){
+        var comma=L.lastIndexOf(',');
+        name=(comma>=0?L.slice(comma+1):'').trim();
+        var logo=L.match(/tvg-logo="([^"]+)"/i);
+        var grp=L.match(/group-title="([^"]*)"/i);
+        out.push({pending:true, name:name||'قناة', logo:logo?logo[1]:'', grp:grp?grp[1]:'', url:''});
+      } else if(L.charAt(0)!=='#'){
+        if(out.length && out[out.length-1].pending){ out[out.length-1].url=L; out[out.length-1].pending=false; }
+      }
+    }
+    return out.filter(function(c){ return c.url && /^https?:/i.test(c.url); });
+  }
+
+  function importChannels(list){
+    imported = list.map(function(c,i){
+      return {i:10000+i, name:c.name, cat:c.grp||'مستوردة', hls:c.url, vid:'', kind:'tv', imp:true};
+    });
+    purgeLegacy();                 /* importing also wipes anything an older build left */
+    var cats=['الكل'].concat(uniq(CHANNELS.map(function(c){return c.cat;}))).concat(imported.length?['مستوردة']:[]);
+    state.cat.tv='الكل';
+    renderChips($('#chips-tv'), uniq(cats), 'tv');
+    renderTV();
+  }
+
+  function doImport(){
+    var url=$('#impUrl').value.trim(), txt=$('#impText').value.trim();
+    var note=$('#impNote'), ok=$('#impOk');
+    note.hidden=true; ok.hidden=true;
+    function done(list){
+      if(!list.length){
+        note.textContent='مفيش قنوات في اللينك ده. اتأكد إنه ملف m3u أو لينك اشتراك شغال.';
+        note.hidden=false; return;
+      }
+      importChannels(list);
+      ok.textContent='شغّلنا '+list.length+' قناة. بتشتغل في الصفحة دي بس وبتتمسح أول ما تقفلها أو تعمل تحديث.';
+      ok.hidden=false;
+      $('#impUrl').value=''; $('#impText').value='';
+      window.scrollTo({top:0});
+    }
+    if(txt){ done(parseM3U(txt)); return; }
+    if(!url){ note.textContent='حط لينك الاشتراك أو الصق محتواه في الصندوق.'; note.hidden=false; return; }
+    if(/^https?:/i.test(url) && /\.m3u8?(?:$|\?)/i.test(url) && url.indexOf('#')<0){
+      /* a single stream link */
+      done([{name:'قناة من لينك', url:url}]);
+      return;
+    }
+    note.textContent='بنجيب اللينك…'; note.hidden=false;
+    fetch(url, {cache:'no-store'}).then(function(r){ return r.text(); }).then(function(t){
+      var list=parseM3U(t);
+      if(!list.length && /^https?:/i.test(url)) list=[{name:'قناة من لينك', url:url}];
+      note.hidden=true; done(list);
+    }).catch(function(){
+      note.textContent='معرفناش نقرا اللينك ده من المتصفح (ممكن السيرفر مش بيسمح). الصق محتوى ملف الاشتراك في الصندوق بداله.';
+      note.hidden=false;
+    });
+  }
+
+  $('#impGo').addEventListener('click', doImport);
+  $('#impClear').addEventListener('click', function(){
+    imported=[]; purgeLegacy();
+    state.cat.tv='الكل';
+    renderChips($('#chips-tv'), ['الكل'].concat(uniq(CHANNELS.map(function(c){return c.cat;}))), 'tv');
+    renderTV();
+    $('#impNote').hidden=true;
+    $('#impOk').hidden=true;
+    toast('اتقفلت القنوات المستوردة واتمسحت من الصفحة.');
+  });
+
+  /* ================= search ================= */
+  $('#q-tv').addEventListener('input', function(e){ state.q.tv=e.target.value; renderTV(); });
+  $('#q-films').addEventListener('input', function(e){ state.q.films=e.target.value; renderFilms(); });
+
+  /* ================= install ================= */
+  var deferred=null, installBtn=$('#installBtn');
+  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred=e; installBtn.hidden=false; });
+  installBtn.addEventListener('click', function(){
+    if(!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function(){ deferred=null; installBtn.hidden=true; });
+  });
+  window.addEventListener('appinstalled', function(){ installBtn.hidden=true; toast('اتثبت على الشاشة.'); });
+
+  /* ================= boot ================= */
+  purgeLegacy();                    /* clean whatever an older build stored */
+  renderChips($('#chips-tv'), TV_CATS, 'tv');
+  renderChips($('#chips-films'), FILM_CATS, 'films');
+  renderTV(); renderFilms(); renderWork(); renderMine(); renderLinks();
+  if(location.hash) activateTab(String(location.hash).replace('#',''), false);
+
+  if('serviceWorker' in navigator && location.protocol==='https:'){
+    window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+  }
+})();
+</script>
+</body>
+</html>
